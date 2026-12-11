@@ -26,7 +26,7 @@ function AppRoutes() {
     });
   };
 
-  const handleNavigateToResult = (identity: UserIdentity) => {
+  const handleNavigateToResult = () => {
     navigate("/result");
   };
 
