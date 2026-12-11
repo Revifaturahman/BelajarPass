@@ -10,6 +10,14 @@ Aplikasi ini mengidentifikasi tiga kategori gaya belajar, yaitu:
 
 Setelah menyelesaikan kuis, pengguna dapat melihat hasil gaya belajar, rincian skor, serta rekomendasi tips belajar berdasarkan hasil yang diperoleh.
 
+## Live Demo
+
+**Aplikasi:** https://belajar-pass-kappa.vercel.app/
+
+**GitHub Repository:** https://github.com/Revifaturahman/BelajarPass
+
+Aplikasi dapat diakses langsung melalui browser tanpa perlu melakukan instalasi.
+
 ## Fitur Utama
 
 - Landing page sebagai halaman pengenalan BelajarPas.
@@ -19,7 +27,8 @@ Setelah menyelesaikan kuis, pengguna dapat melihat hasil gaya belajar, rincian s
 - Penyimpanan jawaban selama proses pengerjaan kuis.
 - Formulir nama lengkap dan email.
 - Perhitungan skor Visual, Auditori, dan Kinestetik.
-- Halaman hasil dengan informasi gaya belajar dan rekomendasi tips.
+- Halaman hasil dengan informasi gaya belajar dan rekomendasi tips belajar.
+- Fitur mengulangi kuis.
 - Tampilan responsif untuk desktop dan mobile.
 
 ## Teknologi yang Digunakan
@@ -30,6 +39,8 @@ Setelah menyelesaikan kuis, pengguna dapat melihat hasil gaya belajar, rincian s
 - React Router DOM
 - CSS
 - Lucide React
+- Git & GitHub
+- Vercel
 
 ## Struktur Project
 
@@ -79,6 +90,7 @@ Proses pengerjaan dibagi menjadi beberapa tahapan:
 Tahap pertama dimulai dengan berdiskusi bersama ChatGPT untuk memahami kebutuhan aplikasi berdasarkan instruksi tugas.
 
 Pada tahap ini dilakukan:
+
 - Mengidentifikasi fitur yang wajib dibuat.
 - Memahami alur penggunaan aplikasi.
 - Menentukan struktur halaman.
@@ -94,6 +106,7 @@ Setelah kebutuhan aplikasi dipahami, proses dilanjutkan dengan membuat desain an
 Prompt desain disusun berdasarkan hasil diskusi sebelumnya.
 
 Desain dibuat untuk beberapa bagian aplikasi:
+
 - Landing Page.
 - Halaman pertanyaan kuis.
 - Formulir identitas pengguna.
@@ -106,6 +119,7 @@ Pada tahap ini, Figma AI digunakan untuk menghasilkan gambaran visual aplikasi s
 Setelah desain dihasilkan, hasilnya diperiksa dan didiskusikan kembali bersama ChatGPT.
 
 Tahap ini bertujuan untuk:
+
 - Memastikan desain sesuai dengan kebutuhan tugas.
 - Mengevaluasi susunan komponen UI.
 - Menentukan interaksi pada setiap halaman.
@@ -121,6 +135,7 @@ Prompt implementasi kemudian diberikan kepada Antigravity AI Agent untuk membant
 Implementasi dilakukan secara bertahap, tidak sekaligus.
 
 Urutan pengerjaan:
+
 1. Membuat landing page.
 2. Membuat halaman kuis dengan 8 pertanyaan.
 3. Membuat formulir nama dan email.
@@ -134,6 +149,7 @@ Dalam proses ini, AI Agent digunakan untuk membantu penulisan kode berdasarkan s
 Setelah implementasi, dilakukan pemeriksaan secara bertahap oleh pengembang.
 
 Pengujian meliputi:
+
 - Navigasi menu landing page menuju section yang sesuai.
 - Tombol Mulai Kuis menuju halaman kuis.
 - Navigasi pertanyaan berikutnya dan sebelumnya.
@@ -145,6 +161,34 @@ Pengujian meliputi:
 - Fungsi mengulangi kuis.
 
 Pemeriksaan dilakukan satu per satu untuk memastikan setiap fitur berjalan sesuai kebutuhan.
+
+### 6. Deployment Menggunakan Vercel
+
+Setelah implementasi dan pemeriksaan aplikasi, project diunggah ke GitHub dan dideploy menggunakan Vercel agar dapat diakses secara online.
+
+Tahapan deployment:
+
+1. Memastikan project sudah tersimpan di repository GitHub.
+2. Menghubungkan repository GitHub dengan Vercel.
+3. Mengimpor repository BelajarPas ke dalam project Vercel.
+4. Menggunakan konfigurasi build untuk project Vite.
+5. Menjalankan proses deployment.
+6. Memeriksa hasil build dan memastikan aplikasi dapat diakses melalui URL deployment.
+
+Konfigurasi deployment:
+
+| Pengaturan | Nilai |
+|---|---|
+| Framework Preset | Vite |
+| Build Command | `npm run build` |
+| Output Directory | `dist` |
+| Install Command | `npm install` |
+
+Setelah deployment berhasil, Vercel menyediakan URL publik yang dapat digunakan untuk mengakses aplikasi BelajarPas.
+
+Repository juga dapat dihubungkan dengan fitur automatic deployment sehingga perubahan yang di-push ke branch yang terhubung dapat memicu deployment baru secara otomatis.
+
+**Live URL:** https://belajar-pass-kappa.vercel.app/
 
 ## Pemanfaatan Artificial Intelligence
 
@@ -167,16 +211,14 @@ Pastikan Node.js dan npm sudah terpasang.
 ### 1. Clone Repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/Revifaturahman/BelajarPass.git
 ```
 
 ### 2. Masuk ke Folder Project
 
 ```bash
-cd belajarpas
+cd BelajarPass
 ```
-
-Sesuaikan nama folder dengan lokasi project.
 
 ### 3. Install Dependencies
 
@@ -204,13 +246,31 @@ Untuk membuat production build:
 npm run build
 ```
 
+## Deployment
+
+Project ini menggunakan Vercel sebagai platform deployment.
+
+Untuk melakukan deployment ulang:
+
+1. Push perubahan project ke repository GitHub.
+2. Pastikan repository sudah terhubung dengan Vercel.
+3. Vercel akan mendeteksi perubahan pada branch yang terhubung.
+4. Vercel menjalankan instalasi dependencies dan perintah build.
+5. Jika proses build berhasil, deployment baru akan dipublikasikan.
+
+Untuk mengakses aplikasi yang sudah dideploy:
+
+https://belajar-pass-kappa.vercel.app/
+
+---
+
 ## Waktu Pengerjaan
 
 Estimasi waktu pengerjaan keseluruhan: **± 1 jam**.
 
-Proses pengerjaan dilakukan secara terstruktur dengan memanfaatkan AI untuk mempercepat diskusi kebutuhan, pembuatan desain, penyusunan kode, dan implementasi fitur.
+Proses pengerjaan dilakukan secara terstruktur dengan memanfaatkan AI untuk mempercepat diskusi kebutuhan, pembuatan desain, penyusunan kode, implementasi fitur, pengujian, dan deployment aplikasi.
 
-Waktu tersebut mencakup proses perencanaan, desain, implementasi, integrasi, serta pemeriksaan fungsional aplikasi.
+Waktu tersebut mencakup proses perencanaan, desain, implementasi, integrasi, pemeriksaan fungsional, hingga deployment.
 
 ---
 
