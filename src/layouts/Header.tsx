@@ -1,12 +1,11 @@
 import { useState } from "react";
 import { Clock, Menu, Sparkles, X } from "lucide-react";
-import { useNavigate } from "react-router-dom";
 import Button from "../components/Button";
 
 type HeaderProps = {
     variant?: "quiz" | "landing";
     onNavigateSection?: (sectionId: string) => void;
-    onStartQuiz: () => void;
+    onStartQuiz?: () => void;
 };
 
 const NAV_LINKS = [
@@ -17,7 +16,6 @@ const NAV_LINKS = [
 ];
 
 export default function Header({ variant = "quiz", onNavigateSection, onStartQuiz }: HeaderProps) {
-    const navigate = useNavigate();
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
     const handleSectionClick = (id: string) => {
