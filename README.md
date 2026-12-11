@@ -1,75 +1,217 @@
-# React + TypeScript + Vite
+# BelajarPas — Kuis Gaya Belajar
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+BelajarPas merupakan aplikasi kuis berbasis web yang membantu pengguna mengenali kecenderungan gaya belajar mereka melalui 8 pertanyaan sederhana.
 
-Currently, two official plugins are available:
+Aplikasi ini mengidentifikasi tiga kategori gaya belajar, yaitu:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Visual:** Kecenderungan belajar melalui gambar, diagram, warna, dan informasi visual.
+- **Auditori:** Kecenderungan belajar melalui suara, penjelasan lisan, dan diskusi.
+- **Kinestetik:** Kecenderungan belajar melalui praktik langsung dan pengalaman.
 
-## React Compiler
+Setelah menyelesaikan kuis, pengguna dapat melihat hasil gaya belajar, rincian skor, serta rekomendasi tips belajar berdasarkan hasil yang diperoleh.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Fitur Utama
 
-## Expanding the ESLint configuration
+- Landing page sebagai halaman pengenalan BelajarPas.
+- Kuis interaktif dengan 8 pertanyaan.
+- Navigasi pertanyaan menggunakan sistem looping dalam satu halaman.
+- Progress bar untuk menunjukkan perkembangan kuis.
+- Penyimpanan jawaban selama proses pengerjaan kuis.
+- Formulir nama lengkap dan email.
+- Perhitungan skor Visual, Auditori, dan Kinestetik.
+- Halaman hasil dengan informasi gaya belajar dan rekomendasi tips.
+- Tampilan responsif untuk desktop dan mobile.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Teknologi yang Digunakan
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- React
+- TypeScript
+- Vite
+- React Router DOM
+- CSS
+- Lucide React
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Struktur Project
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```text
+src/
+├── components/
+│   └── Button.tsx
+├── data/
+│   └── Question.ts
+├── img/
+│   └── LearningIllustration.png
+├── layouts/
+│   ├── Header.tsx
+│   ├── Footer.tsx
+│   └── Main.tsx
+├── Pages/
+│   ├── LandingPage.tsx
+│   ├── QuestionPage.tsx
+│   ├── IdentityPage.tsx
+│   └── ResultPage.tsx
+├── App.tsx
+├── App.css
+├── index.css
+└── main.tsx
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Alur Penggunaan Aplikasi
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+1. Pengguna membuka landing page BelajarPas.
+2. Pengguna mengenal informasi dan manfaat aplikasi.
+3. Pengguna menekan tombol Mulai Kuis.
+4. Pengguna menjawab 8 pertanyaan yang tersedia.
+5. Setelah menyelesaikan kuis, pengguna diarahkan ke formulir nama dan email.
+6. Pengguna mengisi identitas untuk melihat hasil.
+7. Sistem menghitung skor berdasarkan pilihan jawaban.
+8. Pengguna melihat hasil gaya belajar beserta rincian skor dan tips belajar.
+9. Pengguna dapat mengulangi kuis.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Proses Pengerjaan
 
+Pengembangan BelajarPas dilakukan melalui pendekatan AI-assisted development, yaitu memanfaatkan beberapa asisten AI untuk membantu proses perencanaan, desain, dan implementasi aplikasi.
+
+Proses pengerjaan dibagi menjadi beberapa tahapan:
+
+### 1. Diskusi dan Analisis Kebutuhan dengan ChatGPT
+
+Tahap pertama dimulai dengan berdiskusi bersama ChatGPT untuk memahami kebutuhan aplikasi berdasarkan instruksi tugas.
+
+Pada tahap ini dilakukan:
+- Mengidentifikasi fitur yang wajib dibuat.
+- Memahami alur penggunaan aplikasi.
+- Menentukan struktur halaman.
+- Menentukan kebutuhan data pertanyaan.
+- Mendiskusikan teknologi dan pendekatan implementasi.
+
+Hasil diskusi digunakan sebagai dasar perencanaan sebelum masuk ke tahap desain.
+
+### 2. Membuat Desain UI/UX Menggunakan Figma AI
+
+Setelah kebutuhan aplikasi dipahami, proses dilanjutkan dengan membuat desain antarmuka menggunakan Figma AI.
+
+Prompt desain disusun berdasarkan hasil diskusi sebelumnya.
+
+Desain dibuat untuk beberapa bagian aplikasi:
+- Landing Page.
+- Halaman pertanyaan kuis.
+- Formulir identitas pengguna.
+- Halaman hasil kuis.
+
+Pada tahap ini, Figma AI digunakan untuk menghasilkan gambaran visual aplikasi sebelum implementasi kode dilakukan.
+
+### 3. Review dan Diskusi Desain dengan ChatGPT
+
+Setelah desain dihasilkan, hasilnya diperiksa dan didiskusikan kembali bersama ChatGPT.
+
+Tahap ini bertujuan untuk:
+- Memastikan desain sesuai dengan kebutuhan tugas.
+- Mengevaluasi susunan komponen UI.
+- Menentukan interaksi pada setiap halaman.
+- Menyesuaikan desain dengan struktur project React.
+- Menyiapkan arahan implementasi berdasarkan desain Figma.
+
+Setelah desain disepakati, dibuat prompt implementasi yang lebih terstruktur.
+
+### 4. Implementasi Menggunakan Antigravity AI Agent
+
+Prompt implementasi kemudian diberikan kepada Antigravity AI Agent untuk membantu proses pengembangan aplikasi.
+
+Implementasi dilakukan secara bertahap, tidak sekaligus.
+
+Urutan pengerjaan:
+1. Membuat landing page.
+2. Membuat halaman kuis dengan 8 pertanyaan.
+3. Membuat formulir nama dan email.
+4. Membuat halaman hasil dan perhitungan gaya belajar.
+5. Mengintegrasikan navigasi antarhalaman.
+
+Dalam proses ini, AI Agent digunakan untuk membantu penulisan kode berdasarkan struktur project, desain Figma, dan instruksi yang telah disiapkan.
+
+### 5. Pengujian dan Pemeriksaan Fungsional
+
+Setelah implementasi, dilakukan pemeriksaan secara bertahap oleh pengembang.
+
+Pengujian meliputi:
+- Navigasi menu landing page menuju section yang sesuai.
+- Tombol Mulai Kuis menuju halaman kuis.
+- Navigasi pertanyaan berikutnya dan sebelumnya.
+- Pemilihan serta penyimpanan jawaban.
+- Progress bar kuis.
+- Validasi formulir nama dan email.
+- Perhitungan hasil gaya belajar.
+- Tampilan rincian skor.
+- Fungsi mengulangi kuis.
+
+Pemeriksaan dilakukan satu per satu untuk memastikan setiap fitur berjalan sesuai kebutuhan.
+
+## Pemanfaatan Artificial Intelligence
+
+Dalam proses pengembangan, AI dimanfaatkan sebagai alat bantu pada beberapa tahapan:
+
+| Tools | Pemanfaatan |
+|---|---|
+| ChatGPT | Diskusi kebutuhan, analisis tugas, review desain, penyusunan prompt, dan bantuan implementasi kode. |
+| Figma AI | Membantu menghasilkan desain UI/UX berdasarkan prompt. |
+| Antigravity AI | Membantu implementasi desain menjadi kode React dan TypeScript. |
+
+Penggunaan AI dilakukan dengan pendekatan bertahap, mulai dari perencanaan, desain, implementasi, hingga pemeriksaan hasil.
+
+Pengembang tetap melakukan pengarahan, menentukan kebutuhan fitur, mengevaluasi hasil implementasi, dan memeriksa fungsionalitas aplikasi.
+
+## Instalasi dan Menjalankan Project
+
+Pastikan Node.js dan npm sudah terpasang.
+
+### 1. Clone Repository
+
+```bash
+git clone <repository-url>
 ```
+
+### 2. Masuk ke Folder Project
+
+```bash
+cd belajarpas
+```
+
+Sesuaikan nama folder dengan lokasi project.
+
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Jalankan Development Server
+
+```bash
+npm run dev
+```
+
+Aplikasi dapat diakses melalui alamat lokal yang ditampilkan oleh Vite, biasanya:
+
+```text
+http://localhost:5173
+```
+
+### 5. Build Project
+
+Untuk membuat production build:
+
+```bash
+npm run build
+```
+
+## Waktu Pengerjaan
+
+Estimasi waktu pengerjaan keseluruhan: **± 1 jam**.
+
+Proses pengerjaan dilakukan secara terstruktur dengan memanfaatkan AI untuk mempercepat diskusi kebutuhan, pembuatan desain, penyusunan kode, dan implementasi fitur.
+
+Waktu tersebut mencakup proses perencanaan, desain, implementasi, integrasi, serta pemeriksaan fungsional aplikasi.
+
+---
+
+**BelajarPas — Kenali Gaya Belajarmu, Temukan Cara Belajar yang Tepat!**
