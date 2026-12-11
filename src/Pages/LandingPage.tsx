@@ -111,7 +111,6 @@ export default function LandingPage() {
 
     const handleStartQuiz = () => {
         scrollToSection("lp-cta-section");
-        navigate('/quiz')
     };
 
     return (
@@ -324,7 +323,7 @@ export default function LandingPage() {
                             variant="white"
                             icon={ArrowRight}
                             iconPosition="right"
-                            onClick={handleStartQuiz}
+                            onClick={() => navigate('/quiz')}
                             className="lp-cta-btn"
                         />
 
